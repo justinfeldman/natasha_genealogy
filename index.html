@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#17201c">
+  <meta name="robots" content="noindex, noarchive">
+  <title>Natasha’s family tree · Sokol Archive</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="person.css">
+  <script src="d3-zoom.min.js" defer></script>
+  <script src="family-data.js" defer></script>
+  <script src="site.js" defer></script>
+  <script src="person.js" defer></script>
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-tree" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="5" rx="1"/><path d="M12 7v4m-8 4v-4h16v4"/><rect x="1.5" y="15" width="5.5" height="5.5" rx="1"/><rect x="17" y="15" width="5.5" height="5.5" rx="1"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 4c3-1 6 0 9 2 3-2 6-3 9-2v15c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-2c0-3 3-5 7-5s7 2 7 5v2m0-15a3.5 3.5 0 0 1 0 7m2 2c3 .5 4 2 4 5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m2 11 10-8 10 8m-3-1v10h-5v-6h-4v6H5V10"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 12V7a1.5 1.5 0 0 1 3 0v4-7a1.5 1.5 0 0 1 3 0v7-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7c0 5-3 7-6 7-3 0-5-1-7-4l-3-5c-1-2 1-3 2-2l2 2z"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v1"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0z"/><circle cx="12" cy="9" r="2"/></symbol>
+    <symbol id="i-rings" viewBox="0 0 24 24"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></symbol>
+    <symbol id="i-travel" viewBox="0 0 24 24"><path d="M3 16h14m-5-5 5 5-5 5M4 12l5-7h12"/></symbol></defs></svg>
+<header class="mast"><div class="brand"><span class="mark"><svg><use href="#i-tree"/></svg></span>Sokol <i>Archive</i></div>
+<nav aria-label="Archive"><a class="nav current" href="#tree" id="treeTab"><svg><use href="#i-tree"/></svg>Family tree</a></nav>
+<button class="search-launch" id="find" aria-label="Find a person"><svg><use href="#i-search"/></svg><span>Find a person</span><kbd>⌘ K</kbd></button></header>
+<main id="treePage"><section class="intro"><div><h1>Natasha’s family tree</h1><div class="stats"><span><svg><use href="#i-users"/></svg><b id="total"></b> named ancestors</span><i></i><span><svg><use href="#i-layers"/></svg><b id="depth"></b> generations</span></div></div>
+<div class="collage"><a class="scrap doc" href="#person/agnes&amp;record=M09" title="Paulsen family passenger manifest, 1912"><img src="paulsen-manifest-detail.jpg" alt="Paulsen family passenger manifest, 1912"></a><a class="scrap portrait" href="#person/bernard&amp;record=P02" title="Bernard Sokol’s draft registration, 1941"><img src="sources/Bernard-Sokol-1941-draft-front.jpg" alt="Bernard Sokol’s draft registration, 1941"></a><a class="scrap couple" href="#person/ruth&amp;record=P04" title="Ruth Master and Bernard Sokol’s wedding notice, 1948"><img src="sources/Bernard-Sokol-Ruth-Master-1948-wedding-notice.jpg" alt="Ruth Master and Bernard Sokol’s wedding notice, 1948"></a></div></section>
+<section class="workspace" aria-label="Family tree explorer">
+<div class="toolbar"><div class="view-title"><svg><use href="#i-tree"/></svg><strong>Tree explorer</strong></div><div class="legend"><span><i class="p-dot"></i>Paternal</span><span><i class="m-dot"></i>Maternal</span></div>
+<div class="toolbar-actions"><label class="generations"><svg><use href="#i-layers"/></svg><select id="levels" aria-label="Displayed generations"></select><svg class="chev"><use href="#i-down"/></svg></label>
+<button class="fit" id="fit" aria-label="Fit view"><svg><use href="#i-fit"/></svg><span>Fit view</span></button></div></div>
+<div id="viewport" tabindex="0" role="region" aria-label="Interactive pedigree. Drag or use the arrow keys to pan. Use plus and minus to zoom."><div class="grid"></div><div id="world"><svg id="edges" aria-hidden="true"></svg><div id="cards"></div></div><div class="ruler" id="ruler" aria-hidden="true"></div>
+<div class="zoom tools"><button id="zoomout" title="Zoom out" aria-label="Zoom out"><svg><use href="#i-minus"/></svg></button><output id="percent" aria-label="Tree zoom" aria-live="off">100%</output><button id="zoomin" title="Zoom in" aria-label="Zoom in"><svg><use href="#i-plus"/></svg></button><span class="divider"></span><div id="panpad" class="panpad"><button class="arr left" data-pan="left" title="Pan left" aria-label="Pan left"><svg><use href="#i-arrow"/></svg></button><button class="arr up" data-pan="up" title="Pan up" aria-label="Pan up"><svg><use href="#i-arrow"/></svg></button><button class="arr down" data-pan="down" title="Pan down" aria-label="Pan down"><svg><use href="#i-arrow"/></svg></button><button class="arr right" data-pan="right" title="Pan right" aria-label="Pan right"><svg><use href="#i-arrow"/></svg></button></div><button id="home" title="Restore opening view" aria-label="Restore opening view"><svg><use href="#i-home"/></svg></button></div>
+
+<button id="mini" class="minimap tools" title="Click the overview to pan" aria-label="Tree overview. Click a point to center it, or press Enter to fit the tree"><svg id="map" viewBox="0 0 126 68" aria-hidden="true"></svg></button>
+</div><div class="statusbar"><span id="visible" aria-live="polite"></span><span class="hint"><svg><use href="#i-hand"/></svg>Drag to pan<span>·</span>Scroll to zoom</span><button id="key"><svg><use href="#i-key"/></svg>Tree key</button></div></section></main>
+<main id="personView" aria-labelledby="personName" hidden></main>
+<dialog id="panel"><div class="dialogbar"><span id="panelLabel"></span><button id="close" aria-label="Close dialog"><svg><use href="#i-x"/></svg></button></div><div id="panelContent"></div></dialog>
+<noscript>Enable JavaScript to explore the family tree.</noscript>
+<dialog id="recordViewer" aria-labelledby="viewerTitle">
+  <div class="viewer-head">
+    <span id="viewerTitle"></span>
+    <div class="viewer-tools">
+      <button data-zoom="out" aria-label="Zoom out of record">−</button>
+      <button data-zoom="fit">Fit</button>
+      <button data-zoom="in" aria-label="Zoom in on record">+</button>
+      <a id="viewerOriginal" target="_blank" rel="noopener">Open original</a>
+      <button data-zoom="close" aria-label="Close document">×</button>
+    </div>
+  </div>
+  <div class="viewer-canvas" tabindex="0"><img id="viewerImage" alt=""></div>
+</dialog>
+</body>
+</html>
