@@ -105,6 +105,9 @@ window.FAMILY_ARCHIVE = {
         "P05",
         "P06",
         "P07",
+        "PCABSTATESMAN",
+        "PCABTIMES",
+        "PCABARGUS",
         "P09",
         "P11",
         "P24",
@@ -6169,6 +6172,36 @@ window.FAMILY_ARCHIVE = {
       ]
     },
     {
+      "id": "PCABSTATESMAN",
+      "name": "Isadore Sokol · Yonkers Statesman, 4 November 1929",
+      "kind": "Newspaper",
+      "note": "“Penniless Taxi Driver Held Up,” page 18, far left column. Sokol described a wife and four small children, consistent with the chauffeur’s May citizenship petition. The paper gives 1102 Simpson Street in the Bronx. The petition gives 98 Hopkins Street in Brooklyn.",
+      "url": "https://www.newspapers.com/image/676129286/?article=0881c851-3d5d-4a30-8931-9d03dfb711d9",
+      "local": [
+        "Isadore-Sokol-1929-Yonkers-Statesman.jpg"
+      ]
+    },
+    {
+      "id": "PCABTIMES",
+      "name": "Isadore Sokol · The Daily Times, 4 November 1929",
+      "kind": "Newspaper",
+      "note": "“Two Held For Holdup,” Mamaroneck, New York, page 1. The report describes Sokol boarding a streetcar with Officer Feeney and identifying two passengers. Its account of the missing money differs from the Yonkers Statesman’s.",
+      "url": "https://www.newspapers.com/image/724033710/?article=1111eb4c-d0db-46e2-8586-7ab3f2eff10e",
+      "local": [
+        "Isadore-Sokol-1929-Daily-Times.jpg"
+      ]
+    },
+    {
+      "id": "PCABARGUS",
+      "name": "Isadore Sokol · Mount Vernon Argus, 4 November 1929",
+      "kind": "Newspaper",
+      "note": "“Nab Hold-Up Men in County,” page 4. This short account shares much of its wording with The Daily Times. Both describe the weapon as a club or iron pipe.",
+      "url": "https://www.newspapers.com/image/892931713/?article=8d0ed27a-5e8d-4574-9d74-948f0ef86f19",
+      "local": [
+        "Isadore-Sokol-1929-Mount-Vernon-Argus.jpg"
+      ]
+    },
+    {
       "id": "P08",
       "name": "Master household · 1950 census",
       "kind": "Census",
@@ -7901,7 +7934,7 @@ window.FAMILY_ARCHIVE = {
       "name": "The early settlement of Baie-D’Urfé",
       "kind": "Town of Baie-D’Urfé · local history",
       "note": "The municipality’s history identifies Jean de La Londe dit l’Espérance as an early landholder and churchwarden, killed in 1687.",
-      "url": "https://www.baie-durfe.qc.ca/medias/fr/documents/a-history-of-the-town-of-baie-d-urfe.pdf#page=7",
+      "url": "https://www.baie-durfe.qc.ca/storage/app/media/vie-municipale/decouvrir-la-ville/portrait-de-la-ville/FR_-_Histoire_de_la_Ville_de_B-D.pdf#page=4",
       "local": []
     },
     {

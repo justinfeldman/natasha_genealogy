@@ -3,7 +3,7 @@
 const profile = $("personView");
 const treePage = $("treePage");
 const viewer = $("recordViewer");
-let activePerson = null, imageScale = 1;
+let activePerson = null, imageScale = 1, fitWidth = "100%";
 
 function profileFacts(p) {
   const rows = [
@@ -75,14 +75,18 @@ function mountRecord(details) {
   }
 }
 
-function openImage(path, caption) {
+function openImage(path, caption, preview) {
   const image = $("viewerImage");
   $("viewerTitle").textContent = caption;
   $("viewerOriginal").href = path;
   image.src = path;
   image.alt = caption;
   imageScale = 1;
-  image.style.width = "100%";
+  // Story photos range from small portraits to full pages. Start with the whole frame visible.
+  fitWidth = preview?.naturalHeight
+    ? `min(100%, ${preview.naturalWidth * 2}px, calc((94dvh - 90px) * ${preview.naturalWidth / preview.naturalHeight}))`
+    : "100%";
+  image.style.width = fitWidth;
   viewer.showModal();
   viewer.querySelector(".viewer-canvas").scrollTo(0, 0);
 }
@@ -92,7 +96,7 @@ viewer.addEventListener("click", e => {
   const action = button.dataset.zoom;
   if (action === "close") return viewer.close();
   imageScale = action === "fit" ? 1 : Math.max(0.25, Math.min(5, imageScale * (action === "in" ? 1.4 : 1 / 1.4)));
-  $("viewerImage").style.width = imageScale * 100 + "%";
+  $("viewerImage").style.width = `calc(${fitWidth} * ${imageScale})`;
 });
 viewer.addEventListener("close", () => $("viewerImage").removeAttribute("src"));
 
@@ -134,7 +138,8 @@ function renderProfile(person, recordId) {
     person.refs.map(id => recordCard(records.get(id))).join("") + '<p id="noRecords" hidden>No matching documents.</p></section></div>' +
     '<aside class="profile-aside"><section><h2>Family connections</h2>' +
     familyGroup("Parents", parents) + familyGroup("Spouse", person.spouse ? [people.get(person.spouse)] : []) +
-    familyGroup("Children in this tree", children) + familyGroup("Siblings", siblings) + '</section></aside></div>';
+    familyGroup("Children in this tree", children) + familyGroup("Siblings", siblings) +
+    stories.forPerson(person.id) + '</section></aside></div>';
   if (portrait) $("openPortrait").onclick = () => openImage(portraitUrl, person.name + " · " + portrait.credit);
   const details = [...profile.querySelectorAll(".record-card")];
   for (const card of details) card.addEventListener("toggle", () => mountRecord(card));
@@ -162,6 +167,20 @@ function route() {
   if (panel.open) panel.close();
   if (viewer.open) viewer.close();
   const hash = location.hash;
+  const storyRoute = hash.match(/^#stories(?:\/([\w-]+))?$/);
+  $("storiesView").hidden = !storyRoute;
+  $("storiesTab").classList.toggle("current", !!storyRoute);
+  if (storyRoute) {
+    $("storiesTab").setAttribute("aria-current", "page");
+    $("treeTab").classList.remove("current");
+    $("treeTab").removeAttribute("aria-current");
+    treePage.hidden = profile.hidden = true;
+    profile.replaceChildren();
+    activePerson = null;
+    return stories.render(storyRoute[1]);
+  }
+  $("storiesView").replaceChildren();
+  $("storiesTab").removeAttribute("aria-current");
   // Accept existing Natasha bookmarks and the equivalent Kate-style person URL.
   const match = hash.match(/^#person[=/]([\w-]+)(?:&record=([\w-]+))?$/);
   if (match && people.has(match[1])) return renderProfile(people.get(match[1]), match[2]);

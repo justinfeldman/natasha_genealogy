@@ -1014,12 +1014,13 @@ dialog::backdrop {
   }
   .mast nav {
     margin-left:auto;
+    gap:10px;
   }
   .nav {
     font-size:12px;
   }
-  .nav.current {
-    display:none;
+  .mast .nav svg {
+    display:none!important;
   }
   .search-launch {
     margin-left:0;
@@ -1116,6 +1117,13 @@ dialog::backdrop {
 }
 
 @media(max-width:370px) {
+  .mast {
+    padding:0 8px;
+    gap:6px;
+  }
+  .brand .mark {
+    display:none;
+  }
   .view-title svg,.legend {
     display:none!important;
   }

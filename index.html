@@ -8,9 +8,11 @@
   <title>Natasha’s family tree · Sokol Archive</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="person.css">
+  <link rel="stylesheet" href="stories.css">
   <script src="d3-zoom.min.js" defer></script>
   <script src="family-data.js" defer></script>
   <script src="site.js" defer></script>
+  <script src="stories.js" defer></script>
   <script src="person.js" defer></script>
 </head>
 <body>
@@ -33,7 +35,10 @@
     <symbol id="i-rings" viewBox="0 0 24 24"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></symbol>
     <symbol id="i-travel" viewBox="0 0 24 24"><path d="M3 16h14m-5-5 5 5-5 5M4 12l5-7h12"/></symbol></defs></svg>
 <header class="mast"><div class="brand"><span class="mark"><svg><use href="#i-tree"/></svg></span>Sokol <i>Archive</i></div>
-<nav aria-label="Archive"><a class="nav current" href="#tree" id="treeTab"><svg><use href="#i-tree"/></svg>Family tree</a></nav>
+<nav aria-label="Archive">
+  <a class="nav current" href="#tree" id="treeTab"><svg aria-hidden="true"><use href="#i-tree"/></svg>Family tree</a>
+  <a class="nav" href="#stories" id="storiesTab"><svg aria-hidden="true"><use href="#i-book"/></svg>Stories</a>
+</nav>
 <button class="search-launch" id="find" aria-label="Find a person"><svg><use href="#i-search"/></svg><span>Find a person</span><kbd>⌘ K</kbd></button></header>
 <main id="treePage"><section class="intro"><div><h1>Natasha’s family tree</h1><div class="stats"><span><svg><use href="#i-users"/></svg><b id="total"></b> named ancestors</span><i></i><span><svg><use href="#i-layers"/></svg><b id="depth"></b> generations</span></div></div>
 <div class="collage"><a class="scrap doc" href="#person/agnes&amp;record=M09" title="Paulsen family passenger manifest, 1912"><img src="paulsen-manifest-detail.jpg" alt="Paulsen family passenger manifest, 1912"></a><a class="scrap portrait" href="#person/bernard&amp;record=P02" title="Bernard Sokol’s draft registration, 1941"><img src="sources/Bernard-Sokol-1941-draft-front.jpg" alt="Bernard Sokol’s draft registration, 1941"></a><a class="scrap couple" href="#person/ruth&amp;record=P04" title="Ruth Master and Bernard Sokol’s wedding notice, 1948"><img src="sources/Bernard-Sokol-Ruth-Master-1948-wedding-notice.jpg" alt="Ruth Master and Bernard Sokol’s wedding notice, 1948"></a></div></section>
@@ -47,6 +52,7 @@
 <button id="mini" class="minimap tools" title="Click the overview to pan" aria-label="Tree overview. Click a point to center it, or press Enter to fit the tree"><svg id="map" viewBox="0 0 126 68" aria-hidden="true"></svg></button>
 </div><div class="statusbar"><span id="visible" aria-live="polite"></span><span class="hint"><svg><use href="#i-hand"/></svg>Drag to pan<span>·</span>Scroll to zoom</span><button id="key"><svg><use href="#i-key"/></svg>Tree key</button></div></section></main>
 <main id="personView" aria-labelledby="personName" hidden></main>
+<main id="storiesView" aria-labelledby="storiesTitle" hidden></main>
 <dialog id="panel"><div class="dialogbar"><span id="panelLabel"></span><button id="close" aria-label="Close dialog"><svg><use href="#i-x"/></svg></button></div><div id="panelContent"></div></dialog>
 <noscript>Enable JavaScript to explore the family tree.</noscript>
 <dialog id="recordViewer" aria-labelledby="viewerTitle">
